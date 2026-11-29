@@ -791,6 +791,16 @@ class ISAPIClient:
             if response.headers:
                 _LOGGER.error("response.headers %s", response.headers)
 
+    def _request_auth(self) -> httpx.Auth | None:
+        """Return auth for a single request.
+
+        Digest auth starts from a fresh challenge on every request instead of reusing the last nonce:
+        some devices (e.g. DS-KV6114 door station) accept a nonce only twice and reject further reuse with 401.
+        """
+        if isinstance(self._auth_method, httpx.DigestAuth):
+            return httpx.DigestAuth(self.username, self.password)
+        return self._auth_method
+
     def get_isapi_url(self, relative_url: str) -> str:
         """Build full ISAPI URL."""
         return f"{self.host}/{self.isapi_prefix}/{relative_url}"
@@ -811,7 +821,7 @@ class ISAPIClient:
             response = await self._session.request(
                 method,
                 full_url,
-                auth=self._auth_method,
+                auth=self._request_auth(),
                 data=data,
                 timeout=self.timeout,
             )
@@ -846,7 +856,7 @@ class ISAPIClient:
             if not self._auth_method:
                 await self._detect_auth_method()
 
-            async with self._session.stream(method, full_url, auth=self._auth_method, **data) as response:
+            async with self._session.stream(method, full_url, auth=self._request_auth(), **data) as response:
                 async for chunk in response.aiter_bytes():
                     yield chunk
         except httpx.HTTPError as ex:

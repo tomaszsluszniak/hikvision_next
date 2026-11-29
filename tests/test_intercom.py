@@ -1,5 +1,6 @@
 """Tests for video intercom (door station) support."""
 
+import httpx
 import pytest
 import respx
 from homeassistant.components.button import DOMAIN as BUTTON_DOMAIN, SERVICE_PRESS
@@ -64,3 +65,51 @@ async def test_open_door(hass: HomeAssistant, init_integration: MockConfigEntry)
     assert endpoint.called
     body = endpoint.calls.last.request.content.decode()
     assert "<RemoteControlDoor><cmd>open</cmd></RemoteControlDoor>" in body
+
+
+async def test_digest_nonce_not_reused(mock_isapi) -> None:
+    """Door station accepts a digest nonce only twice: every request must start from a fresh challenge."""
+    import itertools
+
+    nonces = itertools.count(1)
+    uses: dict[str, int] = {}
+
+    def door_station(request: httpx.Request) -> httpx.Response:
+        auth = request.headers.get("Authorization", "")
+        if not auth:
+            nonce = f"nonce{next(nonces)}"
+            uses[nonce] = 0
+            return httpx.Response(401, headers={"WWW-Authenticate": f'Digest realm="r", qop="auth", nonce="{nonce}"'})
+        nonce = auth.split('nonce="')[1].split('"')[0]
+        uses[nonce] += 1
+        if uses[nonce] > 2:
+            return httpx.Response(401)
+        return httpx.Response(200, json={"CallStatus": {"status": "idle"}})
+
+    respx.get(f"{TEST_HOST}/ISAPI/VideoIntercom/callStatus?format=json").mock(side_effect=door_station)
+
+    for _ in range(5):
+        assert await mock_isapi.get_call_status() == "idle"
+
+
+@pytest.mark.parametrize("init_integration", [DEVICE], indirect=True)
+async def test_intercom_tolerates_single_failure(hass: HomeAssistant, init_integration: MockConfigEntry) -> None:
+    """A single failed poll keeps the last state instead of making entities unavailable."""
+
+    coordinator = init_integration.runtime_data.coordinators[INTERCOM_COORDINATOR]
+    route = respx.get(f"{TEST_HOST}/ISAPI/VideoIntercom/callStatus?format=json")
+
+    route.respond(status_code=500)
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get(f"sensor.{SERIAL}_call_status").state == "idle"
+
+    await coordinator.async_refresh()
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get(f"sensor.{SERIAL}_call_status").state == "unavailable"
+
+    route.respond(json={"CallStatus": {"status": "idle"}})
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get(f"sensor.{SERIAL}_call_status").state == "idle"

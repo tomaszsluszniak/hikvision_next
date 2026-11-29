@@ -16,6 +16,8 @@ from .isapi import ISAPIUnauthorizedError
 SCAN_INTERVAL_EVENTS = timedelta(seconds=120)
 SCAN_INTERVAL_HOLIDAYS = timedelta(minutes=60)
 SCAN_INTERVAL_CALL_STATUS = timedelta(seconds=2)
+# consecutive failed polls tolerated before intercom entities become unavailable
+CALL_STATUS_MAX_FAILURES = 3
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -125,6 +127,7 @@ class IntercomCoordinator(DataUpdateCoordinator):
     def __init__(self, hass: HomeAssistant, device) -> None:
         """Initialize."""
         self.device = device
+        self.failures = 0
 
         super().__init__(
             hass,
@@ -136,9 +139,17 @@ class IntercomCoordinator(DataUpdateCoordinator):
     async def _async_update_data(self):
         """Update data via ISAPI."""
         try:
-            return {CALL_STATUS: await self.device.get_call_status()}
-        except ISAPIUnauthorizedError as ex:
-            self.device.handle_exception(ex, f"Cannot fetch {CALL_STATUS}")
-            raise UpdateFailed(f"Unauthorized: {ex.message}") from ex
+            status = await self.device.get_call_status()
         except Exception as ex:  # pylint: disable=broad-except
+            self.failures += 1
+            if isinstance(ex, ISAPIUnauthorizedError):
+                self.device.handle_exception(ex, f"Cannot fetch {CALL_STATUS}")
+            if self.data is not None and self.failures < CALL_STATUS_MAX_FAILURES:
+                # keep the last state on a single failed poll, do not flap entities
+                _LOGGER.debug("Cannot fetch %s (%s/%s): %s", CALL_STATUS, self.failures, CALL_STATUS_MAX_FAILURES, ex)
+                return self.data
             raise UpdateFailed(f"Cannot fetch {CALL_STATUS}: {ex}") from ex
+
+        self.failures = 0
+        self.device.auth_token_expired = False
+        return {CALL_STATUS: status}
