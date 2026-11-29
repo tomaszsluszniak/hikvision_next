@@ -569,13 +569,31 @@ class ISAPIClient:
         for door_no in range(1, door_count + 1):
             door_param = await self.request(GET, f"AccessControl/Door/param/{door_no}")
             name = deep_get(door_param, "DoorParam.doorName") or f"Door {door_no}"
-            doors.append(DoorInfo(id=door_no, name=name))
+            open_duration = int(deep_get(door_param, "DoorParam.openDuration", 0) or 0)
+            doors.append(DoorInfo(id=door_no, name=name, open_duration=open_duration))
         return doors
 
     async def open_door(self, door_no: int, cmd: str = "open") -> None:
         """Send remote control command to a door (open, close, alwaysOpen, resume)."""
         xml = xmltodict.unparse({"RemoteControlDoor": {"cmd": cmd}})
         await self.request(PUT, f"AccessControl/RemoteControl/door/{door_no}", present="xml", data=xml)
+
+    async def get_door_open_duration(self, door_no: int) -> int:
+        """Get how many seconds the door lock stays released after opening."""
+        door_param = await self.request(GET, f"AccessControl/Door/param/{door_no}")
+        return int(deep_get(door_param, "DoorParam.openDuration", 0) or 0)
+
+    async def set_door_open_duration(self, door_no: int, seconds: int) -> None:
+        """Set how many seconds the door lock stays released after opening."""
+        door_param = await self.request(GET, f"AccessControl/Door/param/{door_no}")
+        door_param["DoorParam"]["openDuration"] = str(int(seconds))
+        xml = xmltodict.unparse(door_param)
+        await self.request(PUT, f"AccessControl/Door/param/{door_no}", present="xml", data=xml)
+
+    async def get_acs_work_status(self) -> dict:
+        """Get access control work status (door modes, network, cloud, SIP, Wi-Fi, SD card)."""
+        response = await self.request(GET, "AccessControl/AcsWorkStatus?format=json", present="json")
+        return json.loads(response).get("AcsWorkStatus", {})
 
     async def get_call_status(self) -> str:
         """Get video intercom call status: idle, ring or onCall."""

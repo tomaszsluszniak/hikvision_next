@@ -15,9 +15,22 @@ from .const import (
     CALL_STATUS_OPTIONS,
     CONF_ALARM_SERVER_HOST,
     INTERCOM_COORDINATOR,
+    INTERCOM_STATUS_COORDINATOR,
     SECONDARY_COORDINATOR,
+    WORK_STATUS,
 )
 from .isapi import StorageInfo
+
+# AcsWorkStatus keys shown as diagnostic sensors: (key, entity key, icon, enabled by default)
+WORK_STATUS_SENSORS = [
+    ("netStatus", "net_status", "mdi:lan", True),
+    ("ezvizStatus", "ezviz_status", "mdi:cloud", True),
+    ("sipStatus", "sip_status", "mdi:phone-voip", False),
+    ("voipStatus", "voip_status", "mdi:phone-voip", False),
+    ("wifiStatus", "wifi_status", "mdi:wifi", False),
+    ("wifiSignalStrength", "wifi_signal_strength", "mdi:wifi-strength-2", False),
+    ("TFCardStatus", "sd_card_status", "mdi:micro-sd", False),
+]
 
 NOTIFICATION_HOST_KEYS = [
     "protocol_type",
@@ -47,6 +60,10 @@ async def async_setup_entry(
 
     if intercom_coordinator := device.coordinators.get(INTERCOM_COORDINATOR):
         entities.append(CallStatusSensor(intercom_coordinator))
+
+    if intercom_status_coordinator := device.coordinators.get(INTERCOM_STATUS_COORDINATOR):
+        for key, entity_key, icon, enabled in WORK_STATUS_SENSORS:
+            entities.append(WorkStatusSensor(intercom_status_coordinator, key, entity_key, icon, enabled))
 
     async_add_entities(entities, True)
 
@@ -133,3 +150,27 @@ class CallStatusSensor(CoordinatorEntity, SensorEntity):
         """Return the call status."""
         status = self.coordinator.data.get(CALL_STATUS)
         return status if status in CALL_STATUS_OPTIONS else None
+
+
+class WorkStatusSensor(CoordinatorEntity, SensorEntity):
+    """Door station connection / storage status (AccessControl/AcsWorkStatus)."""
+
+    _attr_has_entity_name = True
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coordinator, key: str, entity_key: str, icon: str, enabled: bool) -> None:
+        """Initialize."""
+        super().__init__(coordinator)
+        device = coordinator.device
+        self._attr_unique_id = f"{slugify(device.device_info.serial_no.lower())}_{entity_key}"
+        self.entity_id = ENTITY_ID_FORMAT.format(self.unique_id)
+        self._attr_device_info = device.hass_device_info()
+        self._attr_translation_key = entity_key
+        self._attr_icon = icon
+        self._attr_entity_registry_enabled_default = enabled
+        self.key = key
+
+    @property
+    def native_value(self) -> str | int | None:
+        """Return the status."""
+        return (self.coordinator.data.get(WORK_STATUS) or {}).get(self.key)

@@ -10,12 +10,13 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import slugify
 
-from .const import CALL_STATUS, CONF_ALARM_SERVER_HOST, DOMAIN, HOLIDAY_MODE
+from .const import CALL_STATUS, CONF_ALARM_SERVER_HOST, DOMAIN, DOOR_OPEN_DURATION, HOLIDAY_MODE, WORK_STATUS
 from .isapi import ISAPIUnauthorizedError
 
 SCAN_INTERVAL_EVENTS = timedelta(seconds=120)
 SCAN_INTERVAL_HOLIDAYS = timedelta(minutes=60)
 SCAN_INTERVAL_CALL_STATUS = timedelta(seconds=2)
+SCAN_INTERVAL_INTERCOM_STATUS = timedelta(seconds=30)
 # consecutive failed polls tolerated before intercom entities become unavailable
 CALL_STATUS_MAX_FAILURES = 3
 
@@ -153,3 +154,33 @@ class IntercomCoordinator(DataUpdateCoordinator):
         self.failures = 0
         self.device.auth_token_expired = False
         return {CALL_STATUS: status}
+
+
+class IntercomStatusCoordinator(DataUpdateCoordinator):
+    """Poll door modes, open durations and connection status of a door station."""
+
+    def __init__(self, hass: HomeAssistant, device) -> None:
+        """Initialize."""
+        self.device = device
+
+        super().__init__(
+            hass,
+            _LOGGER,
+            name=f"{DOMAIN}_intercom_status",
+            update_interval=SCAN_INTERVAL_INTERCOM_STATUS,
+        )
+
+    async def _async_update_data(self):
+        """Update data via ISAPI."""
+        try:
+            work_status = await self.device.get_acs_work_status()
+            durations = {}
+            for door in self.device.doors:
+                door.open_duration = await self.device.get_door_open_duration(door.id)
+                durations[door.id] = door.open_duration
+        except ISAPIUnauthorizedError as ex:
+            self.device.handle_exception(ex, "Cannot fetch door station status")
+            raise UpdateFailed(f"Unauthorized: {ex.message}") from ex
+        except Exception as ex:  # pylint: disable=broad-except
+            raise UpdateFailed(f"Cannot fetch door station status: {ex}") from ex
+        return {WORK_STATUS: work_status, DOOR_OPEN_DURATION: durations}

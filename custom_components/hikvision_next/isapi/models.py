@@ -144,3 +144,4 @@ class DoorInfo:
 
     id: int
     name: str
+    open_duration: int = 0  # seconds the lock stays released after open

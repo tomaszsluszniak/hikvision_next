@@ -33,6 +33,8 @@ PLATFORMS = [
     Platform.SENSOR,
     Platform.SWITCH,
     Platform.IMAGE,
+    Platform.NUMBER,
+    Platform.SELECT,
 ]
 
 type HikvisionConfigEntry = ConfigEntry[HikvisionDevice]

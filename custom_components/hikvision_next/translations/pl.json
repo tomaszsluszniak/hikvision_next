@@ -92,6 +92,9 @@
       },
       "io": {
         "name": "Wejście alarmowe {io_port_id}"
+      },
+      "door": {
+        "name": "{door_name}"
       }
     },
     "camera": {
@@ -128,6 +131,61 @@
           "ring": "Dzwoni",
           "onCall": "Rozmowa"
         }
+      },
+      "net_status": {
+        "name": "Sieć",
+        "state": {
+          "connect": "Połączono",
+          "disconnect": "Rozłączono",
+          "ipConflict": "Konflikt IP"
+        }
+      },
+      "ezviz_status": {
+        "name": "Hik-Connect",
+        "state": {
+          "notEnabled": "Wyłączone",
+          "unregistered": "Niezarejestrowano",
+          "notAdd": "Nie dodano",
+          "connect": "Połączono"
+        }
+      },
+      "sip_status": {
+        "name": "SIP",
+        "state": {
+          "connect": "Połączono",
+          "disconnect": "Rozłączono",
+          "unregistered": "Niezarejestrowano"
+        }
+      },
+      "voip_status": {
+        "name": "VoIP",
+        "state": {
+          "notEnabled": "Wyłączone",
+          "unregistered": "Niezarejestrowano",
+          "connect": "Połączono"
+        }
+      },
+      "wifi_status": {
+        "name": "Wi-Fi",
+        "state": {
+          "connect": "Połączono",
+          "disconnect": "Rozłączono",
+          "connecting": "Łączenie",
+          "noModule": "Brak modułu",
+          "renewabled": "Odnowiono",
+          "failed": "Błąd",
+          "ipConflict": "Konflikt IP"
+        }
+      },
+      "wifi_signal_strength": {
+        "name": "Sygnał Wi-Fi"
+      },
+      "sd_card_status": {
+        "name": "Karta SD",
+        "state": {
+          "mounted": "Zamontowana",
+          "unmounted": "Brak karty"
+        }
       }
     },
     "image": {
@@ -136,8 +194,22 @@
       }
     },
     "button": {
-      "open_door": {
-        "name": "Otwórz: {door_name}"
+      "reboot": {
+        "name": "Uruchom ponownie"
+      }
+    },
+    "select": {
+      "door_mode": {
+        "name": "Tryb: {door_name}",
+        "state": {
+          "normal": "Normalny",
+          "always_open": "Zawsze otwarta"
+        }
+      }
+    },
+    "number": {
+      "door_open_duration": {
+        "name": "Czas otwarcia: {door_name}"
       }
     }
   }

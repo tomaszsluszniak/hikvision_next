@@ -92,6 +92,9 @@
       },
       "io": {
         "name": "Alarm Input {io_port_id}"
+      },
+      "door": {
+        "name": "{door_name}"
       }
     },
     "camera": {
@@ -128,6 +131,61 @@
           "ring": "Ringing",
           "onCall": "On call"
         }
+      },
+      "net_status": {
+        "name": "Network",
+        "state": {
+          "connect": "Connected",
+          "disconnect": "Disconnected",
+          "ipConflict": "IP conflict"
+        }
+      },
+      "ezviz_status": {
+        "name": "Hik-Connect",
+        "state": {
+          "notEnabled": "Not enabled",
+          "unregistered": "Unregistered",
+          "notAdd": "Not added",
+          "connect": "Connected"
+        }
+      },
+      "sip_status": {
+        "name": "SIP",
+        "state": {
+          "connect": "Connected",
+          "disconnect": "Disconnected",
+          "unregistered": "Unregistered"
+        }
+      },
+      "voip_status": {
+        "name": "VoIP",
+        "state": {
+          "notEnabled": "Not enabled",
+          "unregistered": "Unregistered",
+          "connect": "Connected"
+        }
+      },
+      "wifi_status": {
+        "name": "Wi-Fi",
+        "state": {
+          "connect": "Connected",
+          "disconnect": "Disconnected",
+          "connecting": "Connecting",
+          "noModule": "No module",
+          "renewabled": "Renewed",
+          "failed": "Failed",
+          "ipConflict": "IP conflict"
+        }
+      },
+      "wifi_signal_strength": {
+        "name": "Wi-Fi signal"
+      },
+      "sd_card_status": {
+        "name": "SD card",
+        "state": {
+          "mounted": "Mounted",
+          "unmounted": "No card"
+        }
       }
     },
     "image": {
@@ -136,8 +194,22 @@
       }
     },
     "button": {
-      "open_door": {
-        "name": "Open {door_name}"
+      "reboot": {
+        "name": "Reboot"
+      }
+    },
+    "select": {
+      "door_mode": {
+        "name": "Mode: {door_name}",
+        "state": {
+          "normal": "Normal",
+          "always_open": "Always open"
+        }
+      }
+    },
+    "number": {
+      "door_open_duration": {
+        "name": "Open duration: {door_name}"
       }
     }
   }

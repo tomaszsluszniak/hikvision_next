@@ -19,6 +19,15 @@ INTERCOM_COORDINATOR: Final = "intercom"
 CALL_STATUS = "call_status"
 CALL_STATUS_RING = "ring"
 CALL_STATUS_OPTIONS = ["idle", CALL_STATUS_RING, "onCall"]
+INTERCOM_STATUS_COORDINATOR: Final = "intercom_status"
+WORK_STATUS = "work_status"
+DOOR_OPEN_DURATION = "door_open_duration"
+# AcsWorkStatus doorStatus values (Hikvision ISAPI): 1 sleep, 2 remain open, 3 remain closed, 4 normal
+DOOR_STATUS_REMAIN_OPEN = 2
+DOOR_STATUS_NORMAL = 4
+# door mode select option -> RemoteControlDoor cmd
+DOOR_MODE_COMMANDS = {"normal": "resume", "always_open": "alwaysOpen"}
+DOOR_MODE_BY_STATUS = {DOOR_STATUS_NORMAL: "normal", DOOR_STATUS_REMAIN_OPEN: "always_open"}
 HOLIDAY_MODE = "holiday_mode"
 
 ATTR_CONFIG_ENTRY_ID = "config_entry_id"
