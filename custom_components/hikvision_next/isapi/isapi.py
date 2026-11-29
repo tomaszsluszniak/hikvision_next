@@ -35,6 +35,7 @@ from .models import (
     AnalogCamera,
     CameraStreamInfo,
     CapabilitiesInfo,
+    DoorInfo,
     EventInfo,
     IPCamera,
     ISAPIDeviceInfo,
@@ -79,6 +80,7 @@ class ISAPIClient:
         self.cameras: list[IPCamera | AnalogCamera] = []
         self.supported_events: list[EventInfo] = []
         self.storage: list[StorageInfo] = []
+        self.doors: list[DoorInfo] = []
         self.protocols = ProtocolsInfo()
         self.pending_initialization = False
 
@@ -113,6 +115,16 @@ class ISAPIClient:
         self.capabilities.input_ports = int(deep_get(capabilities, "SysCap.IOCap.IOInputPortNums", 0))
         self.capabilities.output_ports = int(deep_get(capabilities, "SysCap.IOCap.IOOutputPortNums", 0))
         self.capabilities.support_alarm_server = bool(await self.get_alarm_server())
+
+        # Video intercom (door station)
+        self.capabilities.support_call_status = str_to_bool(
+            deep_get(capabilities, "VideoIntercomCap.isSupportCallStatus", "false")
+        )
+        if str_to_bool(capabilities.get("isSupportAccessControlCap", "false")):
+            self.doors = await self.get_doors()
+            if self.doors:
+                # door station outputs are the door lock relays, they are controlled by RemoteControl/door
+                self.capabilities.output_ports = 0
 
         # Set if NVR based on whether more than 1 supported IP or analog cameras
         # Single IP camera will show 0 supported devices in total
@@ -548,6 +560,27 @@ class ISAPIClient:
 
         xml = xmltodict.unparse(data)
         await self.request(PUT, f"System/IO/outputs/{port_no}/trigger", present="xml", data=xml)
+
+    async def get_doors(self) -> list[DoorInfo]:
+        """Get doors which can be opened remotely (video intercom door station)."""
+        door_cap = await self.request(GET, "AccessControl/RemoteControl/door/capabilities")
+        door_count = int(deep_get(door_cap, "RemoteControlDoor.doorNo.@max", 0) or 0)
+        doors = []
+        for door_no in range(1, door_count + 1):
+            door_param = await self.request(GET, f"AccessControl/Door/param/{door_no}")
+            name = deep_get(door_param, "DoorParam.doorName") or f"Door {door_no}"
+            doors.append(DoorInfo(id=door_no, name=name))
+        return doors
+
+    async def open_door(self, door_no: int, cmd: str = "open") -> None:
+        """Send remote control command to a door (open, close, alwaysOpen, resume)."""
+        xml = xmltodict.unparse({"RemoteControlDoor": {"cmd": cmd}})
+        await self.request(PUT, f"AccessControl/RemoteControl/door/{door_no}", present="xml", data=xml)
+
+    async def get_call_status(self) -> str:
+        """Get video intercom call status: idle, ring or onCall."""
+        response = await self.request(GET, "VideoIntercom/callStatus?format=json", present="json")
+        return json.loads(response)["CallStatus"]["status"]
 
     async def get_holiday_enabled_state(self, holiday_index=0) -> bool:
         """Get holiday state."""

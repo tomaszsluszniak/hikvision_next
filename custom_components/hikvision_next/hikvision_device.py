@@ -20,10 +20,11 @@ from .const import (
     DOMAIN,
     EVENTS,
     EVENTS_COORDINATOR,
+    INTERCOM_COORDINATOR,
     RTSP_PORT_FORCED,
     SECONDARY_COORDINATOR,
 )
-from .coordinator import EventsCoordinator, SecondaryCoordinator
+from .coordinator import EventsCoordinator, IntercomCoordinator, SecondaryCoordinator
 from .isapi import (
     EventInfo,
     IPCamera,
@@ -82,6 +83,8 @@ class HikvisionDevice(ISAPIClient):
             or self.capabilities.storage
         ):
             self.coordinators[SECONDARY_COORDINATOR] = SecondaryCoordinator(self.hass, self)
+        if self.capabilities.support_call_status:
+            self.coordinators[INTERCOM_COORDINATOR] = IntercomCoordinator(self.hass, self)
 
         if self.control_alarm_server_host and self.capabilities.support_alarm_server:
             await self.set_alarm_server(self.alarm_server_host, ALARM_SERVER_PATH)

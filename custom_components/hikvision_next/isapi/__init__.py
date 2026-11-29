@@ -8,6 +8,7 @@ from .models import (  # noqa: F401
     AlertInfo,
     AnalogCamera,
     CameraStreamInfo,
+    DoorInfo,
     EventInfo,
     IPCamera,
     StorageInfo,

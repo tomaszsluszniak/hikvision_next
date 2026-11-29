@@ -2,14 +2,21 @@
 
 from __future__ import annotations
 
-from homeassistant.components.sensor import ENTITY_ID_FORMAT, SensorEntity
+from homeassistant.components.sensor import ENTITY_ID_FORMAT, SensorDeviceClass, SensorEntity
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import slugify
 
 from . import HikvisionConfigEntry
-from .const import CONF_ALARM_SERVER_HOST, SECONDARY_COORDINATOR
+from .const import (
+    CALL_STATUS,
+    CALL_STATUS_OPTIONS,
+    CONF_ALARM_SERVER_HOST,
+    INTERCOM_COORDINATOR,
+    SECONDARY_COORDINATOR,
+)
 from .isapi import StorageInfo
 
 NOTIFICATION_HOST_KEYS = [
@@ -38,7 +45,10 @@ async def async_setup_entry(
         for item in list(device.storage):
             entities.append(StorageSensor(coordinator, item))
 
-        async_add_entities(entities, True)
+    if intercom_coordinator := device.coordinators.get(INTERCOM_COORDINATOR):
+        entities.append(CallStatusSensor(intercom_coordinator))
+
+    async_add_entities(entities, True)
 
 
 class AlarmServerSensor(CoordinatorEntity, SensorEntity):
@@ -98,3 +108,27 @@ class StorageSensor(CoordinatorEntity, SensorEntity):
         if self.hdd.ip:
             attrs["ip"] = self.hdd.ip
         return attrs
+
+
+class CallStatusSensor(CoordinatorEntity, SensorEntity):
+    """Video intercom call status (idle, ring, onCall)."""
+
+    _attr_has_entity_name = True
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = CALL_STATUS_OPTIONS
+    _attr_icon = "mdi:phone-ring"
+    _attr_translation_key = CALL_STATUS
+
+    def __init__(self, coordinator) -> None:
+        """Initialize."""
+        super().__init__(coordinator)
+        device = coordinator.device
+        self._attr_unique_id = f"{slugify(device.device_info.serial_no.lower())}_{CALL_STATUS}"
+        self.entity_id = ENTITY_ID_FORMAT.format(self.unique_id)
+        self._attr_device_info = device.hass_device_info()
+
+    @property
+    def native_value(self) -> str | None:
+        """Return the call status."""
+        status = self.coordinator.data.get(CALL_STATUS)
+        return status if status in CALL_STATUS_OPTIONS else None

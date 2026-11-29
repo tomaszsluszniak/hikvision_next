@@ -105,6 +105,7 @@ class CapabilitiesInfo:
     support_event_mutex_checking: bool = False
     input_ports: int = 0
     output_ports: int = 0
+    support_call_status: bool = False  # video intercom (door station) call status
 
 
 @dataclass
@@ -135,3 +136,11 @@ class ProtocolsInfo:
     """Holds info of supported protocols."""
 
     rtsp_port: int = 554
+
+
+@dataclass
+class DoorInfo:
+    """Door (lock relay) of a video intercom door station."""
+
+    id: int
+    name: str

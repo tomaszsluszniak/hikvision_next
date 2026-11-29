@@ -54,6 +54,9 @@
       },
       "io": {
         "name": "Wejście alarmowe {io_port_id}"
+      },
+      "ring": {
+        "name": "Dzwonek"
       }
     },
     "switch": {
@@ -117,11 +120,24 @@
       },
       "notifications_host_path": {
         "name": "Host powiadomień ścieżka"
+      },
+      "call_status": {
+        "name": "Stan rozmowy",
+        "state": {
+          "idle": "Bezczynny",
+          "ring": "Dzwoni",
+          "onCall": "Rozmowa"
+        }
       }
     },
     "image": {
       "snapshot": {
         "name": "{camera} zdjęcie"
+      }
+    },
+    "button": {
+      "open_door": {
+        "name": "Otwórz: {door_name}"
       }
     }
   }

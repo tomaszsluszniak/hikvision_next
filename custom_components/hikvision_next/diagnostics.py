@@ -91,6 +91,7 @@ async def _async_get_diagnostics(
         "Event/triggers/scenechangedetection-1",
         "Event/notification/httpHosts",
         "Streaming/channels",
+        "AccessControl/RemoteControl/door/capabilities",
     ]
 
     for endpoint in endpoints:
@@ -101,6 +102,11 @@ async def _async_get_diagnostics(
         for stream_type_id in STREAM_TYPE:
             endpoint = f"Streaming/channels/{camera.id}0{stream_type_id}"
             responses[endpoint] = await get_isapi_data(device, endpoint)
+
+    # door station doors
+    for door in device.doors:
+        endpoint = f"AccessControl/Door/param/{door.id}"
+        responses[endpoint] = await get_isapi_data(device, endpoint)
 
     # event states
     for camera in device.cameras:

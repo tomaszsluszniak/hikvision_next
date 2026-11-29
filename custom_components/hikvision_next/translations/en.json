@@ -54,6 +54,9 @@
       },
       "io": {
         "name": "Alarm Input {io_port_id}"
+      },
+      "ring": {
+        "name": "Ringing"
       }
     },
     "switch": {
@@ -117,11 +120,24 @@
       },
       "notifications_host_path": {
         "name": "Notifications Host Path"
+      },
+      "call_status": {
+        "name": "Call status",
+        "state": {
+          "idle": "Idle",
+          "ring": "Ringing",
+          "onCall": "On call"
+        }
       }
     },
     "image": {
       "snapshot": {
         "name": "{camera} Snapshot"
+      }
+    },
+    "button": {
+      "open_door": {
+        "name": "Open {door_name}"
       }
     }
   }

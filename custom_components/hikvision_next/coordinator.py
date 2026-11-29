@@ -7,13 +7,15 @@ import logging
 
 from homeassistant.components.switch import ENTITY_ID_FORMAT
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import slugify
 
-from .const import CONF_ALARM_SERVER_HOST, DOMAIN, HOLIDAY_MODE
+from .const import CALL_STATUS, CONF_ALARM_SERVER_HOST, DOMAIN, HOLIDAY_MODE
+from .isapi import ISAPIUnauthorizedError
 
 SCAN_INTERVAL_EVENTS = timedelta(seconds=120)
 SCAN_INTERVAL_HOLIDAYS = timedelta(minutes=60)
+SCAN_INTERVAL_CALL_STATUS = timedelta(seconds=2)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -65,11 +67,13 @@ class EventsCoordinator(DataUpdateCoordinator):
             except Exception as ex:  # pylint: disable=broad-except
                 self.device.handle_exception(ex, f"Cannot fetch state for alarm output {i}")
 
-        # Refresh HDD data
-        try:
-            self.device.storage = await self.device.get_storage_devices()
-        except Exception as ex:  # pylint: disable=broad-except
-            self.device.handle_exception(ex, "Cannot fetch storage state")
+        # Refresh HDD data (storage sensors are created only for devices that had storage at startup,
+        # so skip the request for devices without it, e.g. door stations)
+        if self.device.storage:
+            try:
+                self.device.storage = await self.device.get_storage_devices()
+            except Exception as ex:  # pylint: disable=broad-except
+                self.device.handle_exception(ex, "Cannot fetch storage state")
 
 
         if self.device.auth_token_expired:
@@ -113,3 +117,28 @@ class SecondaryCoordinator(DataUpdateCoordinator):
         except Exception as ex:  # pylint: disable=broad-except
             self.device.handle_exception(ex, f"Cannot fetch state for {CONF_ALARM_SERVER_HOST}")
         return data
+
+
+class IntercomCoordinator(DataUpdateCoordinator):
+    """Poll call status of a video intercom door station."""
+
+    def __init__(self, hass: HomeAssistant, device) -> None:
+        """Initialize."""
+        self.device = device
+
+        super().__init__(
+            hass,
+            _LOGGER,
+            name=f"{DOMAIN}_intercom",
+            update_interval=SCAN_INTERVAL_CALL_STATUS,
+        )
+
+    async def _async_update_data(self):
+        """Update data via ISAPI."""
+        try:
+            return {CALL_STATUS: await self.device.get_call_status()}
+        except ISAPIUnauthorizedError as ex:
+            self.device.handle_exception(ex, f"Cannot fetch {CALL_STATUS}")
+            raise UpdateFailed(f"Unauthorized: {ex.message}") from ex
+        except Exception as ex:  # pylint: disable=broad-except
+            raise UpdateFailed(f"Cannot fetch {CALL_STATUS}: {ex}") from ex

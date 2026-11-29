@@ -15,6 +15,10 @@ ALARM_SERVER_PATH = "/api/hikvision"
 
 EVENTS_COORDINATOR: Final = "events"
 SECONDARY_COORDINATOR: Final = "secondary"
+INTERCOM_COORDINATOR: Final = "intercom"
+CALL_STATUS = "call_status"
+CALL_STATUS_RING = "ring"
+CALL_STATUS_OPTIONS = ["idle", CALL_STATUS_RING, "onCall"]
 HOLIDAY_MODE = "holiday_mode"
 
 ATTR_CONFIG_ENTRY_ID = "config_entry_id"

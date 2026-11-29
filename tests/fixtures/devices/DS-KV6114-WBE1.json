@@ -1,0 +1,942 @@
+{
+  "data": {
+    "ISAPI": {
+      "System/deviceInfo": {
+        "response": {
+          "DeviceInfo": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "deviceName": "Domofon",
+            "deviceID": "00000000-0000-0000-0000-000000000000",
+            "deviceDescription": "VIS",
+            "deviceLocation": "STD-CGI",
+            "systemContact": "STD-CGI",
+            "model": "DS-KV6114-WBE1",
+            "serialNumber": "DS-KV6114-WBE10000000000ENGG0000000",
+            "macAddress": "a6:63:9e:f8:01:09",
+            "firmwareVersion": "V3.9.0",
+            "firmwareReleasedDate": "build 250905",
+            "bootVersion": "50921472",
+            "bootReleasedDate": "1640709",
+            "hardwareVersion": "1-0-1",
+            "deviceType": "VIS",
+            "subDeviceType": "villaDoorStation",
+            "telecontrolID": "88",
+            "supportBeep": "true",
+            "supportVideoLoss": "true",
+            "alarmOutNum": "0",
+            "alarmInNum": "4",
+            "RS485Num": "1",
+            "OEMCode": "1",
+            "bspVersion": "V1.26.0.862506",
+            "dspVersion": "V2.9.29 build 20250801",
+            "encryptionModel": "aec01c",
+            "productionDate": "2025-09-22",
+            "displayInterfaceSize": "0",
+            "releaseRegion": "abroad"
+          }
+        }
+      },
+      "System/capabilities": {
+        "response": {
+          "DeviceCap": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "isSupportDeviceInfo": "true",
+            "SysCap": {
+              "isSupportDst": "true",
+              "NetworkCap": {
+                "isSupportWireless": "true",
+                "isSupportPPPoE": "false",
+                "isSupportBond": "false",
+                "isSupport802_1x": "false",
+                "isSupportNtp": "true",
+                "isSupportFtp": "true",
+                "isSupportHttps": "true",
+                "SnmpCap": {
+                  "isSupport": "false"
+                },
+                "isSupportSSH": "true",
+                "isSupportEZVIZ": "true",
+                "isSupportEhome": "false",
+                "isSupportEZVIZQRCode": "true",
+                "isSupportEZVIZUnbind": "true",
+                "isSupportWirelessDial": "false",
+                "VerificationCodeModification": {
+                  "verificationCodeType": {
+                    "@opt": "normal,empty",
+                    "#text": "normal"
+                  },
+                  "isSupportDeclarationURL": "true",
+                  "isSupportPrivacyPolicyURL": "true",
+                  "verificationCodeModify": {
+                    "@opt": "true,false",
+                    "#text": "true"
+                  },
+                  "Hyperlinks": {
+                    "declarationURL": "https://www.hik-connect.com/views/terms/termsofservice.html",
+                    "privacyPolicyURL": "https://www.hik-connect.com/views/terms/privacypolicy.html"
+                  }
+                },
+                "isSupportWebSocket": "true",
+                "isSupportWebSocketS": "true",
+                "isSupportSip": "true",
+                "isSupportAsynPingTest": "true"
+              },
+              "IOCap": {
+                "IOInputPortNums": "4",
+                "IOOutputPortNums": "2"
+              },
+              "SerialCap": {
+                "supportRS232Config": "false",
+                "rs422PortNums": "0",
+                "rs232PortNums": "1"
+              },
+              "VideoCap": null,
+              "AudioCap": {
+                "audioInputNums": "1",
+                "audioOutputNums": "1",
+                "isSupportSoundClassificationParams": "true",
+                "isSupportGetSoundClassificationSchedule": "true",
+                "isSupportModifySoundClassificationSchedule": "true",
+                "isSupportSearchSoundClassificationDetection": "true"
+              },
+              "isSupportSubscribeEvent": "false",
+              "isSupportGettingWorkingStatus": "true"
+            },
+            "isSupportSnapshot": "true",
+            "SecurityCap": {
+              "supportUserNums": "32",
+              "userBondIpNums": "0",
+              "userBondMacNums": "0",
+              "isSupCertificate": "false",
+              "issupIllegalLoginLock": "true",
+              "isSupportOnlineUser": "true",
+              "isSupportAnonymous": "false",
+              "isSupportStreamEncryption": "false",
+              "securityVersion": {
+                "@opt": "1,2",
+                "#text": "1"
+              },
+              "keyIterateNum": "100",
+              "isSupportUserCheck": "true",
+              "isSupportSecurityQuestionConfig": "true",
+              "SecurityLimits": {
+                "LoginPasswordLenLimit": {
+                  "@min": "1",
+                  "@max": "16",
+                  "#text": "16"
+                },
+                "SecurityAnswerLenLimit": {
+                  "@min": "1",
+                  "@max": "128",
+                  "#text": "128"
+                }
+              },
+              "RSAKeyLength": {
+                "@opt": "1024,2048",
+                "#text": "2048"
+              },
+              "isSupportConfigFileImport": "true",
+              "isSupportConfigFileExport": "true",
+              "isIrreversible": "true",
+              "salt": "0",
+              "isSupportDeviceCertificatesManagement": "true",
+              "isSupportSecurityEmail": "true",
+              "DoubleVerificationCap": {
+                "isSupportUsersConfig": "true",
+                "isSupportUsersPermissionConfig": "true",
+                "isSupportFactoryReset": "true"
+              },
+              "isSupportEncryptCertificate": "true",
+              "isSupportCertificateCustomID": "true",
+              "isNotSupportLogSeverCertificate": "false"
+            },
+            "EventCap": {
+              "isSupportHDFull": "false",
+              "isSupportHDError": "false",
+              "isSupportNicBroken": "false",
+              "isSupportIpConflict": "false",
+              "isSupportIllAccess": "false",
+              "isSupportViException": "false",
+              "isSupportViMismatch": "false",
+              "isSupportRecordException": "false",
+              "isSupportMotionDetection": "true",
+              "isSupportVideoLoss": "false",
+              "isSupportTamperDetection": "false",
+              "isSupportHumanRecognition": "true",
+              "isSupportFaceContrast": "true",
+              "isSupportFaceSnap": "true"
+            },
+            "RacmCap": {
+              "SecurityLog": {
+                "isSupportSecurityLog": "true",
+                "isSupportLogServer": "true",
+                "SecurityLogTypeList": null
+              }
+            },
+            "isSupportGIS": "true",
+            "isSupportCompass": "true",
+            "isSupportFaceCaptureStatistics": "false",
+            "VideoIntercomCap": {
+              "isSupportDeviceId": "true",
+              "isSupportOperationTime": "true",
+              "isSupportCallerInfo": "true",
+              "isSupportCallSignal": "true",
+              "isSupportCallStatus": "true",
+              "isSupportCallElevator": "true",
+              "isSupportElevatorControlCfg": "true",
+              "isSupportKeyCfg": "true",
+              "isSupportWorkModeCfg": "true",
+              "isSupportPrivilegePasswordStatus": "true",
+              "isSupportPrivilegePassword": "true",
+              "isSupportSubModules": "false",
+              "isSupportSubModulesCfg": "false",
+              "isSupportIssueCards": "true",
+              "isSupportSendCardCfg": "true",
+              "isSupportRingBackTone": "true",
+              "isSupportCallPriority": "true",
+              "isSupportPhoneCfg": "true",
+              "isSupportRemoteOpenDoor": "true",
+              "isSupportSecurityMode": "true",
+              "isSupportDeviceCommunication": "true",
+              "isSupportAutoSync": "true",
+              "isSupportKeyCfgWeekPlan": "true",
+              "isSupportKeyCfgHolidayPlan": "true",
+              "isSupportKeyCfgHolidayGroup": "true",
+              "isSupportKeyCfgPlanTemplate": "true",
+              "isSupportProtocolFileManage": "false",
+              "isSupportStreamSwitch": "true",
+              "isSupportAlarmControlByPhone": "false",
+              "isSupportBroadcastRealtime": "false",
+              "isSupportCallCfg": "true"
+            },
+            "supportImageChannel": null,
+            "IOTCap": {
+              "supportChannelNum": "1000",
+              "isSupportIOTChannelCap": "true",
+              "satusSearchTaskCap": {
+                "maxResults": "30",
+                "filterType": {
+                  "@opt": "all,online,offline"
+                }
+              },
+              "channelConfigList": {
+                "channelConfig": [
+                  {
+                    "unitType": "outdoor",
+                    "floorNumber": {
+                      "@min": "-10",
+                      "@max": "10"
+                    },
+                    "roomNumber": {
+                      "@min": "1",
+                      "@max": "99"
+                    },
+                    "isSupportZeroFloorNumber": "false"
+                  },
+                  {
+                    "unitType": "indoor",
+                    "floorNumber": {
+                      "@min": "0",
+                      "@max": "999"
+                    },
+                    "roomNumber": {
+                      "@min": "1",
+                      "@max": "9999"
+                    },
+                    "isSupportMoreFeatures": "true"
+                  }
+                ]
+              },
+              "isSupportConfigTemplate": "true",
+              "isSupportConfigReport": "true",
+              "isSupportSearchMoreIOTSource": "false",
+              "isSupportEncryptImportIOTChannelFile": "true"
+            },
+            "isSupportBluetooth": "true",
+            "isSupportImageCap": "true",
+            "isSupportPictureServer": "true",
+            "isSupportAlgorithmsInfo": "true",
+            "isSupportAccessControlCap": "true",
+            "isSupportMultiDeviceID": "false",
+            "isSupportRemovePlaybackRecord": "false",
+            "isSupportWirelessServer": "true",
+            "isSupportSearchImportDeviceDataTaskProgress": "true",
+            "isSupportSearchExportDeviceDataTaskProgress": "true",
+            "isSupportAddImportDeviceDataTask": "true",
+            "isSupportAddExportDeviceDataTask": "true",
+            "isSupportSubModuleBacklight": "false",
+            "isSupportStartNetworkCapture": "true",
+            "isSupportStopNetworkCapture": "true",
+            "isSupportGetNetworkCaptureStatus": "true",
+            "isSupportVoiceTalkEvent": "true",
+            "isSupportCallCaptureImageEvent": "true",
+            "isSupportMainAndSubRecord": "true"
+          }
+        }
+      },
+      "Streaming/channels": {
+        "response": {
+          "StreamingChannelList": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "StreamingChannel": [
+              {
+                "id": "101",
+                "channelName": "Domofon",
+                "enabled": "true",
+                "Transport": {
+                  "ControlProtocolList": {
+                    "ControlProtocol": [
+                      {
+                        "streamingTransport": "RTSP"
+                      },
+                      {
+                        "streamingTransport": "HTTP"
+                      }
+                    ]
+                  },
+                  "Security": {
+                    "enabled": "true"
+                  }
+                },
+                "Video": {
+                  "enabled": "true",
+                  "videoInputChannelID": "1",
+                  "videoCodecType": "H.264",
+                  "videoScanType": "progressive",
+                  "videoResolutionWidth": "2688",
+                  "videoResolutionHeight": "1520",
+                  "videoQualityControlType": "VBR",
+                  "constantBitRate": "4096",
+                  "fixedQuality": "60",
+                  "vbrUpperCap": "4096",
+                  "vbrLowerCap": "32",
+                  "maxFrameRate": "2500",
+                  "keyFrameInterval": "2000",
+                  "snapShotImageType": "JPEG",
+                  "GovLength": "50"
+                },
+                "Audio": {
+                  "enabled": "true",
+                  "audioInputChannelID": "1",
+                  "audioCompressionType": "G.711ulaw"
+                }
+              },
+              {
+                "id": "102",
+                "channelName": "Domofon",
+                "enabled": "true",
+                "Transport": {
+                  "ControlProtocolList": {
+                    "ControlProtocol": [
+                      {
+                        "streamingTransport": "RTSP"
+                      },
+                      {
+                        "streamingTransport": "HTTP"
+                      }
+                    ]
+                  },
+                  "Security": {
+                    "enabled": "true"
+                  }
+                },
+                "Video": {
+                  "enabled": "true",
+                  "videoInputChannelID": "1",
+                  "videoCodecType": "H.264",
+                  "videoScanType": "progressive",
+                  "videoResolutionWidth": "1280",
+                  "videoResolutionHeight": "720",
+                  "videoQualityControlType": "VBR",
+                  "constantBitRate": "2048",
+                  "fixedQuality": "60",
+                  "vbrUpperCap": "2048",
+                  "vbrLowerCap": "32",
+                  "maxFrameRate": "2500",
+                  "keyFrameInterval": "2000",
+                  "snapShotImageType": "JPEG",
+                  "GovLength": "50"
+                },
+                "Audio": {
+                  "enabled": "true",
+                  "audioInputChannelID": "1",
+                  "audioCompressionType": "G.711ulaw"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "Security/adminAccesses": {
+        "response": {
+          "AdminAccessProtocolList": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "AdminAccessProtocol": [
+              {
+                "@version": "2.0",
+                "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+                "id": "1",
+                "enabled": "true",
+                "protocol": "HTTP",
+                "portNo": "80"
+              },
+              {
+                "@version": "2.0",
+                "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+                "id": "2",
+                "protocol": "DEV_MANAGE",
+                "portNo": "8000"
+              },
+              {
+                "@version": "2.0",
+                "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+                "id": "3",
+                "protocol": "RTSP",
+                "portNo": "554"
+              },
+              {
+                "@version": "2.0",
+                "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+                "id": "4",
+                "redirectToHttps": "false",
+                "enabled": "true",
+                "protocol": "HTTPS",
+                "portNo": "443"
+              },
+              {
+                "@version": "2.0",
+                "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+                "id": "5",
+                "enabled": "true",
+                "protocol": "WebSocket",
+                "portNo": "7681"
+              },
+              {
+                "@version": "2.0",
+                "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+                "id": "6",
+                "enabled": "true",
+                "protocol": "WebSocketS",
+                "portNo": "7682"
+              }
+            ]
+          }
+        }
+      },
+      "Event/triggers": {
+        "response": {
+          "EventTriggerList": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "EventTrigger": {
+              "id": "vmd-1",
+              "eventType": "VMD",
+              "EventTriggerNotificationList": {
+                "EventTriggerNotification": {
+                  "id": "center",
+                  "notificationMethod": "center",
+                  "notificationRecurrence": "beginning"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Event/notification/httpHosts": {
+        "response": {
+          "HttpHostNotificationList": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "HttpHostNotification": {
+              "@version": "2.0",
+              "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+              "id": "1",
+              "url": null,
+              "protocolType": "HTTP",
+              "parameterFormatType": "XML",
+              "addressingFormatType": "ipaddress",
+              "ipAddress": "0.0.0.0",
+              "portNo": "80",
+              "httpAuthenticationMethod": "none"
+            }
+          }
+        }
+      },
+      "Event/notification/httpHosts/capabilities": {
+        "status_code": 404
+      },
+      "System/IO/outputs": {
+        "response": {
+          "IOOutputPortList": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "IOOutputPort": [
+              {
+                "@version": "2.0",
+                "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+                "id": "1",
+                "name": "COM1",
+                "IOUseType": "electricLock"
+              },
+              {
+                "@version": "2.0",
+                "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+                "id": "2",
+                "name": "COM2",
+                "IOUseType": "electricLock"
+              }
+            ]
+          }
+        }
+      },
+      "System/IO/inputs": {
+        "response": {
+          "IOInputPortList": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "IOInputPort": [
+              {
+                "@version": "2.0",
+                "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+                "id": {
+                  "@min": "1",
+                  "@max": "4",
+                  "#text": "1"
+                },
+                "name": "AI1",
+                "IOUseType": "doorStatus"
+              },
+              {
+                "@version": "2.0",
+                "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+                "id": {
+                  "@min": "1",
+                  "@max": "4",
+                  "#text": "2"
+                },
+                "name": "AI2",
+                "IOUseType": "disable"
+              },
+              {
+                "@version": "2.0",
+                "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+                "id": {
+                  "@min": "1",
+                  "@max": "4",
+                  "#text": "3"
+                },
+                "name": "AI3",
+                "IOUseType": "openDoor"
+              },
+              {
+                "@version": "2.0",
+                "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+                "id": {
+                  "@min": "1",
+                  "@max": "4",
+                  "#text": "4"
+                },
+                "name": "AI4",
+                "IOUseType": "disable"
+              }
+            ]
+          }
+        }
+      },
+      "VideoIntercom/capabilities": {
+        "response": {
+          "VideoIntercomCap": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "isSupportDeviceId": "true",
+            "isSupportOperationTime": "true",
+            "isSupportCallerInfo": "true",
+            "isSupportCallSignal": "true",
+            "isSupportCallStatus": "true",
+            "isSupportCallElevator": "true",
+            "isSupportWorkStatus": "true",
+            "isSupportElevatorControlCfg": "true",
+            "isSupportKeyCfg": "true",
+            "isSupportWorkModeCfg": "true",
+            "isSupportPrivilegePasswordStatus": "true",
+            "isSupportPrivilegePassword": "true",
+            "isSupportSubModules": "false",
+            "isSupportSubModulesCfg": "false",
+            "isSupportGetSubModulePicture": "false",
+            "isSupportIssueCards": "true",
+            "isSupportSendCardCfg": "true",
+            "isSupportRingBackTone": "true",
+            "isSupportCallPriority": "true",
+            "isSupportPhoneCfg": "true",
+            "isSupportRemoteOpenDoor": "true",
+            "isSupportAlarmUploadCfg": "true",
+            "isSupportDeviceLanguageCfg": "true",
+            "isSupportSecurityMode": "true",
+            "isSupportDeviceCommunication": "true",
+            "isSupportAutoSync": "true",
+            "isSupportKeyCfgWeekPlan": "true",
+            "isSupportKeyCfgHolidayPlan": "true",
+            "isSupportKeyCfgHolidayGroup": "true",
+            "isSupportKeyCfgPlanTemplate": "true",
+            "isSupportProtocolFileManage": "false",
+            "isSupportStreamSwitch": "true",
+            "isSupportAlarmControlByPhone": "false",
+            "isSupportBroadcastRealtime": "false",
+            "isSupportDeletePrivilegePasswordList": "true",
+            "isSupportCallCfg": "true"
+          }
+        }
+      },
+      "VideoIntercom/callStatus?format=json": {
+        "json": {
+          "CallStatus": {
+            "status": "idle"
+          }
+        }
+      },
+      "VideoIntercom/callStatus/capabilities?format=json": {
+        "json": {
+          "CallStatus": {
+            "status": {
+              "@opt": [
+                "idle",
+                "ring",
+                "onCall"
+              ]
+            }
+          }
+        }
+      },
+      "AccessControl/capabilities": {
+        "response": {
+          "AccessControl": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "isSupportM1CardEncryptCfg": "true",
+            "isSupportDeployInfo": "true",
+            "isSupportRemoteControlDoor": "true",
+            "isSupportUserInfo": "true",
+            "EmployeeNoInfo": {
+              "employeeNo": {
+                "@min": "1",
+                "@max": "32",
+                "#text": "1"
+              },
+              "characterType": {
+                "@opt": "any,number",
+                "#text": "number"
+              }
+            },
+            "isSupportCardInfo": "true",
+            "isSupportCardOperations": "true",
+            "isSupportAcsEvent": "true",
+            "isSupportAcsEventTotalNum": "true",
+            "isSupportClearEventCardLinkageCfg": "true",
+            "isSupportAcsWorkStatus": "true",
+            "isSupportDoorCfg": "true",
+            "isSupportCardReaderCfg": "false",
+            "isSupportAcsCfg": "true",
+            "isSupportBluetoothEncryptionInfo": "true",
+            "isSupportBluetoothEncryptionVersion": "true",
+            "isSupportCaptureCardInfo": "true",
+            "isSupportNFCCfg": "true",
+            "isSupportRFCardCfg": "true",
+            "isSupportMaintenanceDataExport": "true",
+            "isSupportClearPictureCfg": "true",
+            "isSupportEventStorageCfg": "true",
+            "isSupportBluetooth": "true",
+            "isSupportPwMgrParams": "true",
+            "isSupportGetUserAvailablePw": "true",
+            "isSupportCardRightWeekPlanCfg": "true",
+            "isSupportCardRightHolidayPlanCfg": "true",
+            "isSupportUserRightHolidayGroupCfg": "true",
+            "isSupportUserRightPlanTemplate": "true",
+            "isSupportSearchUserRightWeekPlan": "true",
+            "isSupportSearchUserRightHolidayPlan": "true",
+            "isSupportSearchUserRightPlanTemplate": "true",
+            "isSupportSearchUserRightHolidayGroup": "true",
+            "isSupportDoorSecurityModulePairParams": "true",
+            "isSupportQRCodeEncryption": "true",
+            "isSupportQRCodeInfo": "true"
+          }
+        }
+      },
+      "AccessControl/RemoteControl/door/capabilities": {
+        "response": {
+          "RemoteControlDoor": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "doorNo": {
+              "@min": "1",
+              "@max": "2"
+            },
+            "cmd": {
+              "@opt": "open,close,alwaysOpen,resume"
+            }
+          }
+        }
+      },
+      "AccessControl/Door/param/1": {
+        "response": {
+          "DoorParam": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "doorName": "Furtka",
+            "openDuration": "5",
+            "relayReverseEnabled": "false"
+          }
+        }
+      },
+      "AccessControl/Door/param/2": {
+        "response": {
+          "DoorParam": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "doorName": "Brama",
+            "openDuration": "1",
+            "relayReverseEnabled": "false"
+          }
+        }
+      },
+      "AccessControl/AcsWorkStatus?format=json": {
+        "json": {
+          "AcsWorkStatus": {
+            "doorStatus": [
+              4,
+              4
+            ],
+            "netStatus": "connect",
+            "sipStatus": "disconnect",
+            "ezvizStatus": "connect",
+            "voipStatus": "notEnabled",
+            "wifiStatus": "disconnect",
+            "wifiSignalStrength": 0,
+            "TFCardStatus": "unmounted"
+          }
+        }
+      },
+      "AccessControl/AcsEvent/capabilities?format=json": {
+        "json": {
+          "AcsEvent": {
+            "AcsEventCond": {
+              "searchID": {
+                "@min": 1,
+                "@max": 64
+              },
+              "searchResultPosition": {
+                "@min": 0,
+                "@max": 1000
+              },
+              "maxResults": {
+                "@min": 1,
+                "@max": 30
+              },
+              "major": {
+                "@opt": "0,1,2,3,5"
+              },
+              "minorAlarm": {
+                "@opt": "1028,1029,1034,3"
+              },
+              "minorException": {
+                "@opt": "38,39,1031"
+              },
+              "minorOperation": {
+                "@opt": "112,113,123,126,134,135,241,311,312,1024,1028,1029,1031,1057,1058,1055,1056,9729"
+              },
+              "minorEvent": {
+                "@opt": "1,9,21,22,25,26,92,214,215,216,148,181,150,229,159,160"
+              },
+              "startTime": {
+                "@min": 1,
+                "@max": 32
+              },
+              "endTime": {
+                "@min": 1,
+                "@max": 32
+              },
+              "cardNo": {
+                "@min": 1,
+                "@max": 32
+              },
+              "name": {
+                "@min": 0,
+                "@max": 32
+              },
+              "picEnable": "true,false",
+              "employeeNoString": {
+                "@min": 1,
+                "@max": 32
+              }
+            },
+            "InfoList": {
+              "maxSize": 30,
+              "time": {
+                "@min": 1,
+                "@max": 32
+              },
+              "netUser": {
+                "@min": 1,
+                "@max": 32
+              },
+              "remoteHostAddr": {
+                "@min": 1,
+                "@max": 15
+              },
+              "cardNo": {
+                "@min": 1,
+                "@max": 32
+              },
+              "cardType": {
+                "@opt": "1"
+              },
+              "doorNo": {
+                "@min": 1,
+                "@max": 2
+              },
+              "employeeNo": {
+                "@min": 1,
+                "@max": 36
+              },
+              "userType": {
+                "@opt": "normal,visitor"
+              },
+              "pictureURL": {
+                "@min": 1,
+                "@max": 256
+              },
+              "FaceRect": {
+                "height": {
+                  "@min": 0,
+                  "@max": 1
+                },
+                "width": {
+                  "@min": 0,
+                  "@max": 1
+                },
+                "x": {
+                  "@min": 0,
+                  "@max": 1
+                },
+                "y": {
+                  "@min": 0,
+                  "@max": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "Streaming/channels/103": {
+        "status_code": 404
+      },
+      "Streaming/channels/104": {
+        "status_code": 404
+      },
+      "ContentMgmt/Storage": {
+        "status_code": 404
+      },
+      "System/IO/inputs/1/status": {
+        "status_code": 404
+      },
+      "System/Video/inputs/channels/1/motionDetection": {
+        "status_code": 404
+      },
+      "Streaming/channels/101": {
+        "response": {
+          "StreamingChannel": {
+            "id": "101",
+            "channelName": "Domofon",
+            "enabled": "true",
+            "Transport": {
+              "ControlProtocolList": {
+                "ControlProtocol": [
+                  {
+                    "streamingTransport": "RTSP"
+                  },
+                  {
+                    "streamingTransport": "HTTP"
+                  }
+                ]
+              },
+              "Security": {
+                "enabled": "true"
+              }
+            },
+            "Video": {
+              "enabled": "true",
+              "videoInputChannelID": "1",
+              "videoCodecType": "H.264",
+              "videoScanType": "progressive",
+              "videoResolutionWidth": "2688",
+              "videoResolutionHeight": "1520",
+              "videoQualityControlType": "VBR",
+              "constantBitRate": "4096",
+              "fixedQuality": "60",
+              "vbrUpperCap": "4096",
+              "vbrLowerCap": "32",
+              "maxFrameRate": "2500",
+              "keyFrameInterval": "2000",
+              "snapShotImageType": "JPEG",
+              "GovLength": "50"
+            },
+            "Audio": {
+              "enabled": "true",
+              "audioInputChannelID": "1",
+              "audioCompressionType": "G.711ulaw"
+            }
+          }
+        }
+      },
+      "Streaming/channels/102": {
+        "response": {
+          "StreamingChannel": {
+            "id": "102",
+            "channelName": "Domofon",
+            "enabled": "true",
+            "Transport": {
+              "ControlProtocolList": {
+                "ControlProtocol": [
+                  {
+                    "streamingTransport": "RTSP"
+                  },
+                  {
+                    "streamingTransport": "HTTP"
+                  }
+                ]
+              },
+              "Security": {
+                "enabled": "true"
+              }
+            },
+            "Video": {
+              "enabled": "true",
+              "videoInputChannelID": "1",
+              "videoCodecType": "H.264",
+              "videoScanType": "progressive",
+              "videoResolutionWidth": "1280",
+              "videoResolutionHeight": "720",
+              "videoQualityControlType": "VBR",
+              "constantBitRate": "2048",
+              "fixedQuality": "60",
+              "vbrUpperCap": "2048",
+              "vbrLowerCap": "32",
+              "maxFrameRate": "2500",
+              "keyFrameInterval": "2000",
+              "snapShotImageType": "JPEG",
+              "GovLength": "50"
+            },
+            "Audio": {
+              "enabled": "true",
+              "audioInputChannelID": "1",
+              "audioCompressionType": "G.711ulaw"
+            }
+          }
+        }
+      }
+    }
+  }
+}
