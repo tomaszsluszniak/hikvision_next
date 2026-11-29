@@ -186,6 +186,19 @@
           "mounted": "Mounted",
           "unmounted": "No card"
         }
+      },
+      "device_status": {
+        "name": "Device status",
+        "state": {
+          "normal": "Normal",
+          "abnormal": "Abnormal"
+        }
+      },
+      "cpu_utilization": {
+        "name": "CPU"
+      },
+      "memory_usage": {
+        "name": "Memory"
       }
     },
     "image": {

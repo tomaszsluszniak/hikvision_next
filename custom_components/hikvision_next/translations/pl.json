@@ -186,6 +186,19 @@
           "mounted": "Zamontowana",
           "unmounted": "Brak karty"
         }
+      },
+      "device_status": {
+        "name": "Stan urządzenia",
+        "state": {
+          "normal": "Normalny",
+          "abnormal": "Nieprawidłowy"
+        }
+      },
+      "cpu_utilization": {
+        "name": "Procesor"
+      },
+      "memory_usage": {
+        "name": "Pamięć"
       }
     },
     "image": {

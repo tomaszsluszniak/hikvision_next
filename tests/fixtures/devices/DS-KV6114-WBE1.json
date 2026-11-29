@@ -936,6 +936,28 @@
             }
           }
         }
+      },
+      "System/status": {
+        "response": {
+          "DeviceStatus": {
+            "@version": "2.0",
+            "@xmlns": "http://www.isapi.org/ver20/XMLSchema",
+            "deviceStatus": "normal",
+            "CPUList": {
+              "CPU": {
+                "cpuDescription": "ARM926EJ-Sid(wb) [41069265] revision 5 (ARMv5TEJ)",
+                "cpuUtilization": "30"
+              }
+            },
+            "MemoryList": {
+              "Memory": {
+                "memoryDescription": "DDR Memory",
+                "memoryUsage": "97",
+                "memoryAvailable": "7844"
+              }
+            }
+          }
+        }
       }
     }
   }

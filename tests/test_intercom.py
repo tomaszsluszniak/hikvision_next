@@ -142,6 +142,9 @@ async def test_reboot_and_diagnostics(hass: HomeAssistant, init_integration: Moc
 
     assert hass.states.get(f"sensor.{SERIAL}_net_status").state == "connect"
     assert hass.states.get(f"sensor.{SERIAL}_ezviz_status").state == "connect"
+    assert hass.states.get(f"sensor.{SERIAL}_cpu_utilization").state == "30"
+    assert hass.states.get(f"sensor.{SERIAL}_memory_usage").state == "97"
+    assert hass.states.get(f"sensor.{SERIAL}_device_status").state == "normal"
     # less useful ones are disabled by default
     entity = er.async_get(hass).async_get(f"sensor.{SERIAL}_sd_card_status")
     assert entity and entity.disabled

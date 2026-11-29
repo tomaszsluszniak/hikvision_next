@@ -22,6 +22,7 @@ CALL_STATUS_OPTIONS = ["idle", CALL_STATUS_RING, "onCall"]
 INTERCOM_STATUS_COORDINATOR: Final = "intercom_status"
 WORK_STATUS = "work_status"
 DOOR_OPEN_DURATION = "door_open_duration"
+SYSTEM_STATUS = "system_status"
 # AcsWorkStatus doorStatus values (Hikvision ISAPI): 1 sleep, 2 remain open, 3 remain closed, 4 normal
 DOOR_STATUS_REMAIN_OPEN = 2
 DOOR_STATUS_NORMAL = 4

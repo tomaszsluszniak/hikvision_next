@@ -590,6 +590,20 @@ class ISAPIClient:
         xml = xmltodict.unparse(door_param)
         await self.request(PUT, f"AccessControl/Door/param/{door_no}", present="xml", data=xml)
 
+    async def get_system_status(self) -> dict:
+        """Get CPU and memory utilization (System/status)."""
+        status = (await self.request(GET, "System/status")).get("DeviceStatus", {}) or {}
+        cpu = deep_get(status, "CPUList.CPU", [])
+        memory = deep_get(status, "MemoryList.Memory", [])
+        cpu = cpu[0] if cpu and isinstance(cpu, list) else cpu
+        memory = memory[0] if memory and isinstance(memory, list) else memory
+        result = {"device_status": status.get("deviceStatus")}
+        if isinstance(cpu, dict) and cpu.get("cpuUtilization") is not None:
+            result["cpu_utilization"] = int(cpu["cpuUtilization"])
+        if isinstance(memory, dict) and memory.get("memoryUsage") is not None:
+            result["memory_usage"] = int(memory["memoryUsage"])
+        return result
+
     async def get_acs_work_status(self) -> dict:
         """Get access control work status (door modes, network, cloud, SIP, Wi-Fi, SD card)."""
         response = await self.request(GET, "AccessControl/AcsWorkStatus?format=json", present="json")

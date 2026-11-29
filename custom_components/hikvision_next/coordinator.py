@@ -10,7 +10,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import slugify
 
-from .const import CALL_STATUS, CONF_ALARM_SERVER_HOST, DOMAIN, DOOR_OPEN_DURATION, HOLIDAY_MODE, WORK_STATUS
+from .const import CALL_STATUS, CONF_ALARM_SERVER_HOST, DOMAIN, DOOR_OPEN_DURATION, HOLIDAY_MODE, SYSTEM_STATUS, WORK_STATUS
 from .isapi import ISAPIUnauthorizedError
 
 SCAN_INTERVAL_EVENTS = timedelta(seconds=120)
@@ -183,4 +183,11 @@ class IntercomStatusCoordinator(DataUpdateCoordinator):
             raise UpdateFailed(f"Unauthorized: {ex.message}") from ex
         except Exception as ex:  # pylint: disable=broad-except
             raise UpdateFailed(f"Cannot fetch door station status: {ex}") from ex
-        return {WORK_STATUS: work_status, DOOR_OPEN_DURATION: durations}
+
+        # CPU / memory are optional: a failure does not make door entities unavailable
+        system_status = {}
+        try:
+            system_status = await self.device.get_system_status()
+        except Exception as ex:  # pylint: disable=broad-except
+            _LOGGER.debug("Cannot fetch System/status: %s", ex)
+        return {WORK_STATUS: work_status, DOOR_OPEN_DURATION: durations, SYSTEM_STATUS: system_status}
