@@ -108,14 +108,28 @@ class HikvisionDevice(ISAPIClient):
             camera_info = self.get_camera_by_id(camera_id)
             is_ip_camera = isinstance(camera_info, IPCamera)
 
-            return DeviceInfo(
+            device_info = DeviceInfo(
                 manufacturer=self.device_info.manufacturer,
                 identifiers={(DOMAIN, camera_info.serial_no)},
                 model=camera_info.model,
                 name=camera_info.name,
                 sw_version=camera_info.firmware if is_ip_camera else "Unknown",
-                via_device=(DOMAIN, self.device_info.serial_no) if self.device_info.is_nvr else None,
             )
+            if self.device_info.is_nvr:
+                device_info.update(self._via_nvr_device())
+            return device_info
+
+    def _via_nvr_device(self) -> dict[str, Any]:
+        """Link camera to the NVR device: via_device_id (HA 2026.x+) or the older via_device."""
+        nvr_identifier = (DOMAIN, self.device_info.serial_no)
+        if "via_device_id" not in DeviceInfo.__annotations__:
+            return {"via_device": nvr_identifier}
+        device_registry = dr.async_get(self.hass)
+        if hasattr(device_registry, "async_get_device_by_identifier") and self.entry:
+            nvr_device = device_registry.async_get_device_by_identifier(nvr_identifier, self.entry.entry_id)
+        else:
+            nvr_device = device_registry.async_get_device(identifiers={nvr_identifier})
+        return {"via_device_id": nvr_device.id} if nvr_device else {}
 
     def get_device_event_capabilities(
         self,

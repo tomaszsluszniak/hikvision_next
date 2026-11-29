@@ -147,3 +147,17 @@ async def test_nvr_with_onvif_cameras(hass: HomeAssistant, init_integration: Moc
         unique_serial_no.add(camera.serial_no)
 
     assert len(device.cameras) == len(unique_serial_no)
+
+
+@pytest.mark.parametrize("init_integration", ["DS-7608NXI-I2"], indirect=True)
+async def test_nvr_cameras_linked_to_nvr(hass: HomeAssistant, init_integration: MockConfigEntry) -> None:
+    """Test NVR cameras are added as devices connected via the NVR device."""
+    import homeassistant.helpers.device_registry as dr
+
+    device = init_integration.runtime_data
+    devices = dr.async_entries_for_config_entry(dr.async_get(hass), init_integration.entry_id)
+    by_identifier = {next(iter(d.identifiers))[1]: d for d in devices}
+    nvr = by_identifier.pop(device.device_info.serial_no)
+    assert by_identifier  # camera devices were created
+    for camera_device in by_identifier.values():
+        assert camera_device.via_device_id == nvr.id
